@@ -7,4 +7,13 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Folder Include="Carts\" />
+    <Folder Include="Orders\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Ale-Codex.DidattikoGreen.SharedKernel\Ale-Codex.DidattikoGreen.SharedKernel.csproj" />
+  </ItemGroup>
+
 </Project>
