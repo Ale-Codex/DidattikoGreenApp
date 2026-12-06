@@ -10,10 +10,12 @@ namespace Ale_Codex.DidattikoGreen.Domain.Wallets
     public class Wallet : AggregateRoot
     {
         private const decimal MinTransactionThreshold = 1m;
+        public const decimal GreenTokenEuroValue = 0.01m; // 1 Green Token = 0.01 € (100 token = 1 €)
 
         public Guid UserId { get; init; }
         public Money AvailableBalance { get; private set; }
         public Money PendingBalance { get; private set; }
+        public int GreenTokenAmount { get; private set; }
         public Money TotalBalance => AvailableBalance + PendingBalance;
 
         private Wallet() { }
@@ -23,6 +25,7 @@ namespace Ale_Codex.DidattikoGreen.Domain.Wallets
             UserId = userId;
             AvailableBalance = Money.Create(0m).Value;
             PendingBalance = Money.Create(0m).Value;
+            GreenTokenAmount = 0;
         }
 
         public static Result<Wallet> Create(Guid userId)
@@ -56,6 +59,16 @@ namespace Ale_Codex.DidattikoGreen.Domain.Wallets
 
             AvailableBalance -= money;
             Raise(new BalanceWithdrawedEvent(UserId, money));
+            return Result.Success();
+        }
+
+        public Result AddGreenTokens(int amount)
+        {
+            if (amount <= 0)
+                return Result.Failure(Error.Validation("Wallet.GreenTokens", "Token amount to add must be greater than zero."));
+
+            GreenTokenAmount += amount;
+            Raise(new GreenTokensAddedEvent(UserId, amount));
             return Result.Success();
         }
 
