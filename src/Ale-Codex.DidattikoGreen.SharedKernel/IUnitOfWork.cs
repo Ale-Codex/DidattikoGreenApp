@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Ale_Codex.DidattikoGreen.SharedKernel
 {
-    public interface IUnitOfWork
+    git pull origin mainpublic interface IUnitOfWork
     {
         Task<int> SaveChangesAsync(CancellationToken token = default);
     }

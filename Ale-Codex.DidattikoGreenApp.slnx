@@ -3,6 +3,10 @@
   <Folder Name="/src/">
     <Project Path="src/Ale-Codex.DidattikoGreen.Domain/Ale-Codex.DidattikoGreen.Domain.csproj" />
     <Project Path="src/Ale-Codex.DidattikoGreen.SharedKernel/Ale-Codex.DidattikoGreen.SharedKernel.csproj" />
+    <Project Path="src/Ale-Codex.DidattikoGreenApp.Application/Ale-Codex.DidattikoGreenApp.Application.csproj" Id="2850f579-655d-4478-abdb-8397f085e5ed" />
+    <Project Path="src/Ale-Codex.DidattikoGreenApp.Infrastructure/Ale-Codex.DidattikoGreenApp.Infrastructure.csproj" Id="67b7101d-7e84-4551-97d1-741862e865df" />
   </Folder>
-  <Folder Name="/test/" />
+  <Folder Name="/test/">
+    <Project Path="test/Ale-Codex.DidattikoGreenApp.DomainTests/Ale-Codex.DidattikoGreenApp.DomainTests.csproj" Id="5c67ca76-c199-4baf-992e-2babd9bfee93" />
+  </Folder>
 </Solution>

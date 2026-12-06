@@ -7,4 +7,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Ale-Codex.DidattikoGreen.SharedKernel\Ale-Codex.DidattikoGreen.SharedKernel.csproj" />
+  </ItemGroup>
+
 </Project>
