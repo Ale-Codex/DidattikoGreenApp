@@ -32,10 +32,18 @@ namespace Ale_Codex.DidattikoGreen.Domain.ValueObjects
             if (string.IsNullOrWhiteSpace(city))
                 return Result.Failure<Address>(new Error("Address city", "City cannot be null or empty", ErrorType.Validation));
 
-            if (string.IsNullOrWhiteSpace(cap) || cap.Length != 5 || !cap.All(char.IsDigit))
+            if (string.IsNullOrWhiteSpace(cap))
                 return Result.Failure<Address>(new Error("Address CAP", "CAP must be exactly 5 numeric digits", ErrorType.Validation));
 
-            return Result.Success(new Address(street, civicN, city, cap));
+            var trimmedStreet = street.Trim();
+            var trimmedCivic = civicN.Trim();
+            var trimmedCity = city.Trim();
+            var trimmedCap = cap.Trim();
+
+            if (trimmedCap.Length != 5 || !trimmedCap.All(char.IsDigit))
+                return Result.Failure<Address>(new Error("Address CAP", "CAP must be exactly 5 numeric digits", ErrorType.Validation));
+
+            return Result.Success(new Address(trimmedStreet, trimmedCivic, trimmedCity, trimmedCap));
         }
 
         public override string ToString() => $"{Street} {CivicNumber}, {City} {CAP}";
