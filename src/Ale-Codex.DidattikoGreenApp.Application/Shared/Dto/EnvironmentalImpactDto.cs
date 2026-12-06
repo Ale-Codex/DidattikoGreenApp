@@ -5,7 +5,7 @@ using System.Text;
 namespace Ale_Codex.DidattikoGreenApp.Application.Shared.Dto
 {
     public record EnvironmentalImpactDto(
-    double Co2SavedKg,
-    double WaterSavedLiters,
-    double PaperSavedGrams);
+    decimal Co2SavedKg,
+    decimal WaterSavedLiters,
+    decimal TreesSaved);
 }
