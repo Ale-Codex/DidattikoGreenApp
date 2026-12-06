@@ -4,5 +4,7 @@
     <Project Path="src/Ale-Codex.DidattikoGreen.Domain/Ale-Codex.DidattikoGreen.Domain.csproj" />
     <Project Path="src/Ale-Codex.DidattikoGreen.SharedKernel/Ale-Codex.DidattikoGreen.SharedKernel.csproj" />
   </Folder>
-  <Folder Name="/test/" />
+  <Folder Name="/test/">
+    <Project Path="test/Ale-Codex.DidattikoGreenApp.DomainTests/Ale-Codex.DidattikoGreenApp.DomainTests.csproj" Id="5c67ca76-c199-4baf-992e-2babd9bfee93" />
+  </Folder>
 </Solution>

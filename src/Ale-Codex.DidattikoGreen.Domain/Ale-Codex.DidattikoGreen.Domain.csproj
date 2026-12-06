@@ -8,12 +8,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Remove="Orders\**" />
-    <EmbeddedResource Remove="Orders\**" />
-    <None Remove="Orders\**" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\Ale-Codex.DidattikoGreen.SharedKernel\Ale-Codex.DidattikoGreen.SharedKernel.csproj" />
   </ItemGroup>
 

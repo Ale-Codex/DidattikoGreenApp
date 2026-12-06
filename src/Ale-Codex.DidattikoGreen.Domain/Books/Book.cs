@@ -1,4 +1,5 @@
-﻿using Ale_Codex.DidattikoGreen.Domain.Books.Value_Objects;
+﻿using Ale_Codex.DidattikoGreen.Domain.Books.Events;
+using Ale_Codex.DidattikoGreen.Domain.Books.Value_Objects;
 using Ale_Codex.DidattikoGreen.Domain.Shared;
 using Ale_Codex.DidattikoGreen.SharedKernel;
 using System;
@@ -22,13 +23,14 @@ namespace Ale_Codex.DidattikoGreen.Domain.Books
         public ImageUrl MainPhoto { get; private set; }
         public EnvironmentalImpact Impact { get; init; }
         public bool IsAvailable { get; private set; }
+        public bool IsSold { get; private set; }
 
         public int RatingsNumber => _reviews.Count;
         public double AverageRating => _reviews.Count > 0
             ? _reviews.Average(r => r.Rating)
             : 0.0;
 
-        private Book(string title,Guid sellerId,Subject sbj,ISBN code,int schoolYear,int publYear,Money price,BookStatus bookStatus,ImageUrl mainPhoto,EnvironmentalImpact impact)
+        private Book(string title, Guid sellerId, Subject sbj, ISBN code, int schoolYear, int publYear, Money price, BookStatus bookStatus, ImageUrl mainPhoto, EnvironmentalImpact impact)
         {
             Title = title;
             SellerId = sellerId;
@@ -41,6 +43,7 @@ namespace Ale_Codex.DidattikoGreen.Domain.Books
             MainPhoto = mainPhoto;
             Impact = impact;
             IsAvailable = true;
+            IsSold = false;
         }
 
         private Book() { }
@@ -74,7 +77,7 @@ namespace Ale_Codex.DidattikoGreen.Domain.Books
             if (impact is null)
                 return Result.Failure<Book>(new Error("Book.Impact", "Environmental impact cannot be null.", ErrorType.Validation));
 
-            return Result.Success(new Book(title.Trim(),sellerId,sbj,code,schoolYear,publYear,price,bookStatus,mainPhoto,impact));
+            return Result.Success(new Book(title.Trim(), sellerId, sbj, code, schoolYear, publYear, price, bookStatus, mainPhoto, impact));
         }
 
         public Result AddReview(BookReview review)
@@ -112,6 +115,9 @@ namespace Ale_Codex.DidattikoGreen.Domain.Books
             if (SellerId != requesterCustomerId)
                 return Result.Failure(new Error("Book.Photo", "Cannot update photo. You are not the seller.", ErrorType.PermissionDenied));
 
+            if (IsSold)
+                return Result.Failure(new Error("Book.Photo", "Cannot update photo of a book that has already been sold.", ErrorType.StatusConflict));
+
             if (imgUrl is null)
                 return Result.Failure(new Error("Book.Photo", "Cannot update to a null photo.", ErrorType.Validation));
 
@@ -124,6 +130,9 @@ namespace Ale_Codex.DidattikoGreen.Domain.Books
         {
             if (SellerId != requesterCustomerId)
                 return Result.Failure(new Error("Book.Price", "Cannot update price. You are not the seller.", ErrorType.PermissionDenied));
+
+            if (IsSold)
+                return Result.Failure(new Error("Book.Price", "Cannot update price of a book that has already been sold.", ErrorType.StatusConflict));
 
             if (price is null || price.Amount <= 0)
                 return Result.Failure(new Error("Book.Price", "Price must be greater than zero.", ErrorType.Validation));
@@ -142,6 +151,9 @@ namespace Ale_Codex.DidattikoGreen.Domain.Books
             if (SellerId != requesterCustomerId)
                 return Result.Failure(new Error("Book.Status", "Cannot update status. You are not the seller.", ErrorType.PermissionDenied));
 
+            if (IsSold)
+                return Result.Failure(new Error("Book.Status", "Cannot update status of a book that has already been sold.", ErrorType.StatusConflict));
+
             if (Status == status)
                 return Result.Success();
 
@@ -156,6 +168,9 @@ namespace Ale_Codex.DidattikoGreen.Domain.Books
             if (SellerId != requesterCustomerId)
                 return Result.Failure(new Error("Book.Remove", "Cannot remove book. You are not the seller.", ErrorType.PermissionDenied));
 
+            if (IsSold)
+                return Result.Failure(new Error("Book.Remove", "Cannot remove a book that has already been sold.", ErrorType.StatusConflict));
+
             if (!IsAvailable)
                 return Result.Failure(new Error("Book.Remove", "Book is already removed from market.", ErrorType.StatusConflict));
 
@@ -169,6 +184,9 @@ namespace Ale_Codex.DidattikoGreen.Domain.Books
             if (SellerId != requesterCustomerId)
                 return Result.Failure(new Error("Book.Restore", "Cannot restore book. You are not the seller.", ErrorType.PermissionDenied));
 
+            if (IsSold)
+                return Result.Failure(new Error("Book.Restore", "Cannot restore a book that has already been sold.", ErrorType.StatusConflict));
+
             if (IsAvailable)
                 return Result.Failure(new Error("Book.Restore", "Book is already available in market.", ErrorType.StatusConflict));
 
@@ -179,14 +197,19 @@ namespace Ale_Codex.DidattikoGreen.Domain.Books
 
         public Result MarkAsSold()
         {
-            if (!IsAvailable)
+            if (IsSold || !IsAvailable)
                 return Result.Failure(new Error("Book.Availability", "Book is no longer available.", ErrorType.StatusConflict));
 
+            IsSold = true;
             IsAvailable = false;
             Raise(new BookSoldEvent(Id));
             return Result.Success();
         }
 
-        internal void RestoreAvailability() => IsAvailable = true;
+        internal void RestoreAvailability()
+        {
+            if (!IsSold)
+                IsAvailable = true;
+        }
     }
 }
