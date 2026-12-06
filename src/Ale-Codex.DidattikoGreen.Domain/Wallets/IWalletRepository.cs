@@ -7,6 +7,6 @@ namespace Ale_Codex.DidattikoGreen.Domain.Wallets
 {
     public interface IWalletRepository : IRepository<Wallet>
     {
-        Task<Wallet?> GetByUserId(Guid userId, CancellationToken cancellationToken = default);
+        Task<Wallet?> GetByUserIdAsync(Guid userId, CancellationToken cancellationToken = default);
     }
 }
