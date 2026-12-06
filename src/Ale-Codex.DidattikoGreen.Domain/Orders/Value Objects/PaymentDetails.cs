@@ -18,6 +18,7 @@ namespace Ale_Codex.DidattikoGreen.Domain.Orders.Value_Objects
         public string Description { get; init; }
         public int GreenTokensUsed { get; init; }
 
+        private PaymentDetails() { }
         private PaymentDetails(PaymentMethod paymentMethod, string description, int greenTokensUsed = 0)
         {
             PaymentMethod = paymentMethod;
