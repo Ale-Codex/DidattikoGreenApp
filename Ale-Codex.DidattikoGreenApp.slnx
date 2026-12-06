@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/docs/" />
+  <Folder Name="/src/">
+    <Project Path="src/Ale-Codex.DidattikoGreen.Domain/Ale-Codex.DidattikoGreen.Domain.csproj" />
+    <Project Path="src/Ale-Codex.DidattikoGreen.SharedKernel/Ale-Codex.DidattikoGreen.SharedKernel.csproj" />
+  </Folder>
+  <Folder Name="/test/" />
+</Solution>
