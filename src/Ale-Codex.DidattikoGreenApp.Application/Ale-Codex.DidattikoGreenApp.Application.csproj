@@ -16,4 +16,10 @@
     <ProjectReference Include="..\Ale-Codex.DidattikoGreen.Domain\Ale-Codex.DidattikoGreen.Domain.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Carts\Commands\CleanCart\" />
+    <Folder Include="Carts\Commands\AddToCart\" />
+    <Folder Include="Carts\Commands\RemoveFromCart\" />
+  </ItemGroup>
+
 </Project>
